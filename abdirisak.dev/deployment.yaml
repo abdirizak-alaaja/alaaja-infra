@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: abdirisak-dev
+  namespace: alaaja
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: abdirisak-dev
+  template:
+    metadata:
+      labels:
+        app: abdirisak-dev
+    spec:
+      imagePullSecrets:
+        - name: ghcr-secret
+      containers:
+        - name: abdirisak-dev
+          image: ghcr.io/abdirizak-alaaja/abdirisak-dev:latest
+          imagePullPolicy: IfNotPresent
+          # nginx-served static SPA — tiny footprint.
+         
+          ports:
+            - name: http
+              containerPort: 3000

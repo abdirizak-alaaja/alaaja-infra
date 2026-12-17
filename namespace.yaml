@@ -1,0 +1,9 @@
+# Single namespace for the whole HAGE production stack.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: alaaja
+  labels:
+    app.kubernetes.io/part-of: alaaja
+    env: prod
+  
