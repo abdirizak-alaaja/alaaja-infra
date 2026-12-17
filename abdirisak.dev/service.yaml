@@ -10,4 +10,6 @@ spec:
     - name: http
       port: 80
       targetPort: http
-  type: ClusterIP
+      # Reachable directly at http://<server-ip>:30080
+      nodePort: 30080
+  type: NodePort
