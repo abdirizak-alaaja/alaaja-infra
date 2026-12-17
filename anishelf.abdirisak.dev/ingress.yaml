@@ -1,0 +1,18 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: anishelf
+  namespace: alaaja
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: anishelf.abdirisak.dev
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: anishelf
+                port:
+                  number: 80

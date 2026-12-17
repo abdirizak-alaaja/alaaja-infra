@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: anishelf
+  namespace: alaaja
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: anishelf
+  template:
+    metadata:
+      labels:
+        app: anishelf
+    spec:
+      imagePullSecrets:
+        - name: ghcr-secret
+      containers:
+        - name: anishelf
+          image: ghcr.io/abdirizak-alaaja/anime_list:latest
+          imagePullPolicy: IfNotPresent
+          # nginx-served static SPA — tiny footprint.
+         
+          ports:
+            - name: http
+              containerPort: 80
