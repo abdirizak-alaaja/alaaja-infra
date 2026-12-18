@@ -18,7 +18,7 @@ spec:
       containers:
         - name: anishelf
           image: ghcr.io/abdirizak-alaaja/anime_list:latest
-          imagePullPolicy: IfNotPresent
+          imagePullPolicy: Always
           # nginx-served static SPA — tiny footprint.
          
           ports:
