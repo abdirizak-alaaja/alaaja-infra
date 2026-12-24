@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: echopal
+  namespace: alaaja
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: echopal
+  template:
+    metadata:
+      labels:
+        app: echopal
+    spec:
+      imagePullSecrets:
+        - name: ghcr-secret
+      containers:
+        - name: echopal
+          image: ghcr.io/abdirizak-alaaja/echopal:latest
+          imagePullPolicy: Always
+          # nginx-served static SPA — tiny footprint.
+         
+          ports:
+            - name: http
+              containerPort: 80
