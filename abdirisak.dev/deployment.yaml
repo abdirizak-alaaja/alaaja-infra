@@ -18,7 +18,7 @@ spec:
       containers:
         - name: abdirisak-dev
           image: ghcr.io/abdirizak-alaaja/abdirisak-dev:latest
-          imagePullPolicy: IfNotPresent
+          imagePullPolicy: Always
           # nginx-served static SPA — tiny footprint.
          
           ports:
